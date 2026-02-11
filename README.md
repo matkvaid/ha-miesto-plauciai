@@ -223,3 +223,31 @@ This project is provided as-is for community use.
 
 - Air quality data provided by Vilnius City Municipality
 - Data source: [miestoplauciai.vilnius.lt](https://miestoplauciai.vilnius.lt/orotarsa)
+
+## Webasto Unite Modbus (EV Charging)
+
+This repository now also includes a custom integration: `webasto_unite_modbus`.
+
+It is designed for **Webasto Unite** chargers over **Modbus TCP only** (no REST API), and creates one Home Assistant **device** with charger entities. This is useful for integrations (like EV load balancers) that require entities to belong to a device.
+
+### Key points
+
+- Modbus TCP only
+- Default port: `502`
+- Default unit ID (slave): `255`
+- Includes readable sensors for charger state, currents, voltages, power, energy, and limits
+- Includes writable controls:
+  - `number` entity for charging current limit (register `5004`)
+  - `switch` entity for alive register (register `6000`)
+
+### Add integration
+
+1. Copy `custom_components/webasto_unite_modbus` into your Home Assistant `custom_components` directory.
+2. Restart Home Assistant.
+3. Go to **Settings → Devices & Services → Add Integration**.
+4. Search for **Webasto Unite Modbus**.
+5. Enter host/IP, port, unit ID, and scan interval.
+
+### Why this helps vs `modbus.yaml`
+
+`modbus.yaml` entities can work for raw values, but often they are not grouped as a dedicated charger device with native writable charger controls expected by higher-level EV balancing workflows. This custom integration provides a proper device model and charger-specific entities.
